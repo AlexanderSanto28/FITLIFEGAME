@@ -1,39 +1,132 @@
+Fitlife manual digital limpio · HTML
 <!DOCTYPE html>
-
-})();</script>
+<html lang="es">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fitlife Game - Manual Digital</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest" crossorigin="anonymous"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
+ 
     body { font-family: 'Nunito', sans-serif; background-color: #f1f5f9; color: #334155; }
     html { scroll-behavior: smooth; }
-    
-    /* Custom Scrollbar */
+ 
+    /* Scrollbar personalizado */
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-
+ 
+    /* Link activo en nav */
+    .nav-link { transition: background 0.15s, color 0.15s; }
     .nav-link.active {
       background-color: #22c55e;
       color: white;
-      font-weight: bold;
+      font-weight: 900;
     }
-    
-    /* Smooth Accordion Animation */
+    .nav-link.active svg { color: white; }
+ 
+    /* Acordeones: ocultar el marcador nativo */
     details > summary { list-style: none; }
     details > summary::-webkit-details-marker { display: none; }
-  </style>
  
-      <!-- HEADER CONTENT -->
-      <section id="intro" class="mb-12 pt-4">
+    /* Animación suave del contenido del acordeón */
+    details > div {
+      animation: slideDown 0.2s ease-out;
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+ 
+    /* Mejora visual: número de sección coherente */
+    .section-badge {
+      width: 2rem; height: 2rem;
+      border-radius: 9999px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.875rem; font-weight: 900; color: white;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body class="flex h-screen overflow-hidden bg-slate-50">
+ 
+  <!-- Header mobile -->
+  <div class="md:hidden fixed top-0 w-full bg-slate-900 text-white z-50 px-4 py-3 flex justify-between items-center shadow-md">
+    <div class="font-black text-xl tracking-wider text-green-400">FITLIFE GAME</div>
+    <button id="mobile-menu-btn" class="text-white hover:text-green-400 focus:outline-none" aria-label="Abrir menú">
+      <i data-lucide="menu" class="w-6 h-6"></i>
+    </button>
+  </div>
+ 
+  <!-- Sidebar -->
+  <nav id="sidebar" class="fixed inset-y-0 left-0 transform -translate-x-full md:relative md:translate-x-0 transition duration-200 ease-in-out z-40 w-64 bg-slate-900 text-slate-300 flex flex-col h-screen shadow-2xl pt-16 md:pt-0">
+    <div class="p-6 hidden md:block border-b border-slate-800">
+     <img src="LOGO.png" alt="Logo Fitlife" class="h-16 w-auto">
+      <p class="text-xs uppercase tracking-widest font-bold text-slate-500 mt-1">Manual Digital</p>
+    </div>
+ 
+    <div class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+ 
+      <a href="#intro" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800 active">
+        <i data-lucide="info" class="w-5 h-5 shrink-0"></i> Introducción
+      </a>
+      <a href="#prep" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800">
+        <i data-lucide="box" class="w-5 h-5 shrink-0"></i> Preparación
+      </a>
+      <a href="#turno" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800">
+        <i data-lucide="rotate-cw" class="w-5 h-5 shrink-0"></i> Tu Turno
+      </a>
+      <a href="#reglas" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800">
+        <i data-lucide="alert-circle" class="w-5 h-5 shrink-0"></i> Reglas Generales
+      </a>
+      <a href="#bancarrota" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800">
+        <i data-lucide="trending-down" class="w-5 h-5 shrink-0"></i> Bancarrota y Estrés
+      </a>
+      <a href="#modos" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800">
+        <i data-lucide="gamepad-2" class="w-5 h-5 shrink-0"></i> Modos Estándar
+      </a>
+ 
+      <div class="pt-4 pb-2 px-3">
+        <p class="text-xs font-black uppercase text-yellow-500 tracking-wider">Modos Avanzados</p>
+      </div>
+      <a href="#personajes" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800">
+        <i data-lucide="users" class="w-5 h-5 shrink-0 text-yellow-500"></i> Habilidades de Rol
+      </a>
+      <a href="#temporadas" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800">
+        <i data-lucide="cloud-lightning" class="w-5 h-5 shrink-0 text-yellow-500"></i> Temporadas
+      </a>
+ 
+      <div class="pt-4 pb-2 px-3">
+        <p class="text-xs font-black uppercase text-blue-400 tracking-wider">Ayuda</p>
+      </div>
+      <a href="#faq" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800">
+        <i data-lucide="help-circle" class="w-5 h-5 shrink-0 text-blue-400"></i> Preguntas Frecuentes
+      </a>
+    </div>
+ 
+    <div class="p-4 border-t border-slate-800">
+      <button onclick="downloadHTML()" class="w-full bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold py-2 rounded-lg flex justify-center items-center gap-2 transition">
+        <i data-lucide="download" class="w-4 h-4"></i> Guardar Manual
+      </button>
+    </div>
+  </nav>
+ 
+  <!-- Overlay mobile -->
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-30 hidden md:hidden"></div>
+ 
+  <!-- Contenido principal -->
+  <main class="flex-1 h-screen overflow-y-auto pt-16 md:pt-0 scroll-smooth" id="main-content">
+    <div class="max-w-4xl mx-auto p-4 md:p-8 lg:p-12">
+ 
+      <!-- INTRO / HERO -->
+      <section id="intro" class="mb-12 pt-4 scroll-mt-20">
         <div class="bg-gradient-to-br from-green-500 to-emerald-700 rounded-3xl p-8 md:p-12 text-white shadow-xl relative overflow-hidden">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="heart-pulse" aria-hidden="true" class="lucide lucide-heart-pulse absolute -right-10 -bottom-10 w-64 h-64 opacity-20"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path></svg>
-          <h1 class="text-4xl md:text-5xl font-black mb-4 relative z-10">REGLAMENTO OFICIAL</h1>
+          <!-- Icono decorativo con menos opacidad para no competir con el texto -->
+          <i data-lucide="heart-pulse" class="absolute -right-10 -bottom-10 w-64 h-64 opacity-10 text-white" style="width:16rem;height:16rem;"></i>
+          <h1 class="text-4xl md:text-5xl font-black mb-4 relative z-10 tracking-tight">REGLAMENTO OFICIAL</h1>
           <p class="text-lg md:text-xl font-medium opacity-90 mb-6 relative z-10 max-w-2xl leading-relaxed">
             Acumular riquezas no sirve de nada si destruyes tu cuerpo en el proceso. Tu objetivo es dominar el mercado inmobiliario manteniendo una salud de hierro.
           </p>
@@ -43,47 +136,67 @@
           </div>
         </div>
       </section>
-
+ 
       <!-- PREPARACIÓN -->
       <section id="prep" class="mb-12 scroll-mt-20">
-        <h2 class="text-2xl font-black text-slate-800 mb-6 flex items-center gap-3 border-b-2 border-slate-200 pb-2">
-          <span class="bg-blue-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">1</span>
+        <h2 class="text-3xl font-black text-slate-800 mb-6 flex items-center gap-3 border-b-2 border-slate-200 pb-3 tracking-tight">
+          <span class="section-badge bg-blue-500">1</span>
           Preparación de la Partida
         </h2>
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
           <ul class="space-y-4 text-slate-700">
-            <li class="flex gap-4 items-start"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layout-grid" aria-hidden="true" class="lucide lucide-layout-grid text-blue-500 mt-1 shrink-0"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg> <div><strong>El Tablero:</strong> Despliéguenlo en el centro de la mesa al alcance de todos.</div></li>
-            <li class="flex gap-4 items-start"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layers" aria-hidden="true" class="lucide lucide-layers text-blue-500 mt-1 shrink-0"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg> <div><strong>Las Cartas:</strong> Barajen por separado los tres mazos (Reto, Nutriconsejo y Alerta) y colóquenlos boca abajo.</div></li>
-            <li class="flex gap-4 items-start"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="landmark" aria-hidden="true" class="lucide lucide-landmark text-blue-500 mt-1 shrink-0"><path d="M10 18v-7"></path><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"></path><path d="M14 18v-7"></path><path d="M18 18v-7"></path><path d="M3 22h18"></path><path d="M6 18v-7"></path></svg> <div><strong>El Banquero:</strong> Elijan a un jugador para administrar el dinero del Banco, las fichas de Salud y las Propiedades.</div></li>
-            <li class="flex gap-4 items-start"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="wallet" aria-hidden="true" class="lucide lucide-wallet text-green-500 mt-1 shrink-0"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg> <div><strong>Capital Inicial:</strong> El Banco entrega a cada jugador <strong>$800 💵</strong> y <strong>100 💚</strong> de Salud.</div></li>
-            <li class="flex gap-4 items-start"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" aria-hidden="true" class="lucide lucide-map-pin text-blue-500 mt-1 shrink-0"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg> <div><strong>Posición de Salida:</strong> Todas las fichas inician en la casilla INICIO.</div></li>
-            <li class="flex gap-4 items-start"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="dices" aria-hidden="true" class="lucide lucide-dices text-blue-500 mt-1 shrink-0"><rect width="12" height="12" x="2" y="10" rx="2" ry="2"></rect><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"></path><path d="M6 18h.01"></path><path d="M10 14h.01"></path><path d="M15 6h.01"></path><path d="M18 9h.01"></path></svg> <div><strong>Orden de Turno:</strong> Lancen los dos dados. El número más alto empieza, avanzando hacia la izquierda.</div></li>
+            <li class="flex gap-4 items-start">
+              <i data-lucide="layout-grid" class="text-blue-500 mt-1 shrink-0 w-5 h-5"></i>
+              <div><strong>El Tablero:</strong> Despliéguenlo en el centro de la mesa al alcance de todos.</div>
+            </li>
+            <li class="flex gap-4 items-start">
+              <i data-lucide="layers" class="text-blue-500 mt-1 shrink-0 w-5 h-5"></i>
+              <div><strong>Las Cartas:</strong> Barajen por separado los tres mazos (Reto, Nutriconsejo y Alerta) y colóquenlos boca abajo.</div>
+            </li>
+            <li class="flex gap-4 items-start">
+              <i data-lucide="landmark" class="text-blue-500 mt-1 shrink-0 w-5 h-5"></i>
+              <div><strong>El Banquero:</strong> Elijan a un jugador para administrar el dinero del Banco, las fichas de Salud y las Propiedades.</div>
+            </li>
+            <li class="flex gap-4 items-start">
+              <i data-lucide="wallet" class="text-green-500 mt-1 shrink-0 w-5 h-5"></i>
+              <div><strong>Capital Inicial:</strong> El Banco entrega a cada jugador <strong>$800 💵</strong> y <strong>100 💚</strong> de Salud.</div>
+            </li>
+            <li class="flex gap-4 items-start">
+              <i data-lucide="map-pin" class="text-blue-500 mt-1 shrink-0 w-5 h-5"></i>
+              <div><strong>Posición de Salida:</strong> Todas las fichas inician en la casilla INICIO.</div>
+            </li>
+            <li class="flex gap-4 items-start">
+              <i data-lucide="dices" class="text-blue-500 mt-1 shrink-0 w-5 h-5"></i>
+              <div><strong>Orden de Turno:</strong> Lancen los dos dados. El número más alto empieza, avanzando hacia la izquierda.</div>
+            </li>
           </ul>
         </div>
       </section>
-
+ 
       <!-- TU TURNO -->
       <section id="turno" class="mb-12 scroll-mt-20">
-        <h2 class="text-2xl font-black text-slate-800 mb-4 flex items-center gap-3 border-b-2 border-slate-200 pb-2">
-          <span class="bg-blue-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">2</span>
+        <h2 class="text-3xl font-black text-slate-800 mb-4 flex items-center gap-3 border-b-2 border-slate-200 pb-3 tracking-tight">
+          <span class="section-badge bg-blue-500">2</span>
           Desarrollo del Turno
         </h2>
         <p class="text-slate-600 mb-6">En tu turno, completa estos cuatro pasos en orden:</p>
-        
+ 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <!-- Paso 1 -->
-          <div class="bg-green-50 border border-green-200 rounded-2xl p-6 relative overflow-hidden shadow-sm">
-            <div class="absolute -right-4 -top-4 text-green-200 opacity-30"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="heart" aria-hidden="true" class="lucide lucide-heart w-32 h-32"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg></div>
-            <h3 class="font-black text-green-800 mb-2 relative z-10 text-lg">Paso 1: Invertir en Salud (Opcional)</h3>
+          <div class="bg-green-50 border-2 border-green-200 rounded-2xl p-6 relative overflow-hidden shadow-sm">
+            <div class="absolute -right-4 -top-4 text-green-200 opacity-20">
+              <i data-lucide="heart" style="width:8rem;height:8rem;"></i>
+            </div>
+            <h3 class="font-black text-green-800 mb-2 relative z-10 text-lg">Paso 1: Invertir en Salud <span class="text-green-600 font-medium text-base">(Opcional)</span></h3>
             <p class="text-sm text-green-900 relative z-10 mb-4">Antes de lanzar los dados, puedes comprar Puntos de Salud al Banco en bloques de <strong>+5 💚</strong>.</p>
             <div class="bg-white/70 p-4 rounded-xl text-sm text-green-900 relative z-10 border border-green-100 shadow-sm space-y-2">
-              <p><strong>Costo Duplicado:</strong> Puedes comprar múltiples veces por turno, pero los precios suben: la 1ra compra cuesta <strong>$50 💵</strong>, la 2da <strong>$100 💵</strong>, la 3ra <strong>$200 💵</strong>, etc. (Se reinicia a $50 en tu próximo turno).</p>
-              <p class="text-red-700 font-bold bg-red-50 p-2 rounded border border-red-100 mt-2">Nota: Prohibido vender tu salud al Banco por dinero.</p>
+              <p><strong>Costo Duplicado:</strong> Puedes comprar múltiples veces por turno, pero los precios suben: la 1ra cuesta <strong>$50 💵</strong>, la 2da <strong>$100 💵</strong>, la 3ra <strong>$200 💵</strong>, etc. (Se reinicia en tu próximo turno).</p>
+              <p class="text-red-700 font-bold bg-red-50 p-2 rounded border border-red-100">Nota: Prohibido vender tu salud al Banco por dinero.</p>
             </div>
           </div>
-
+ 
           <!-- Paso 2 -->
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm">
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 shadow-sm">
             <h3 class="font-black text-slate-800 mb-2 text-lg">Paso 2: Movimiento</h3>
             <p class="text-sm text-slate-700 mb-4">Lanza los dos dados y avanza tu ficha en dirección de las agujas del reloj.</p>
             <div class="bg-white p-4 rounded-xl text-sm text-slate-700 border border-slate-200 shadow-sm">
@@ -91,9 +204,9 @@
               <p><strong>¡Cuidado!</strong> Si sacas dobles 3 veces seguidas, sufres un sobreesfuerzo: vas directo al <strong>HOSPITAL</strong> y tu turno termina de inmediato.</p>
             </div>
           </div>
-
+ 
           <!-- Paso 3 -->
-          <div class="bg-blue-50 border border-blue-200 rounded-2xl p-6 md:col-span-2 shadow-sm">
+          <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-6 md:col-span-2 shadow-sm">
             <h3 class="font-black text-blue-800 mb-3 text-lg">Paso 3: Resolución de la Casilla</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-700">
               <div class="bg-white p-4 rounded-xl border border-blue-100 shadow-sm">
@@ -116,10 +229,10 @@
               </div>
             </div>
           </div>
-
+ 
           <!-- Paso 4 -->
-          <div class="bg-orange-50 border border-orange-200 rounded-2xl p-6 md:col-span-2 shadow-sm">
-            <h3 class="font-black text-orange-800 mb-2 text-lg">Paso 4: Desarrollo Inmobiliario (Opcional)</h3>
+          <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-6 md:col-span-2 shadow-sm">
+            <h3 class="font-black text-orange-800 mb-2 text-lg">Paso 4: Desarrollo Inmobiliario <span class="text-orange-600 font-medium text-base">(Opcional)</span></h3>
             <p class="text-sm text-orange-900 mb-3">Si posees <strong>todas las propiedades de un mismo color</strong>, has formado un monopolio y puedes desarrollarlo:</p>
             <ul class="text-sm text-orange-900 space-y-2 bg-white p-4 rounded-xl border border-orange-100">
               <li><strong class="text-orange-700">Hábitos:</strong> Compra mejoras pagando al Banco el costo de tu tarjeta.</li>
@@ -129,66 +242,87 @@
           </div>
         </div>
       </section>
-
+ 
       <!-- REGLAS GENERALES -->
       <section id="reglas" class="mb-12 scroll-mt-20">
-        <h2 class="text-2xl font-black text-slate-800 mb-6 flex items-center gap-3 border-b-2 border-slate-200 pb-2">
-          <span class="bg-blue-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">3</span>
+        <h2 class="text-3xl font-black text-slate-800 mb-6 flex items-center gap-3 border-b-2 border-slate-200 pb-3 tracking-tight">
+          <span class="section-badge bg-blue-500">3</span>
           Reglas Generales y Especiales
         </h2>
         <div class="space-y-4">
-          
-          <!-- Accordion A -->
+ 
+          <!-- Acordeón A -->
           <details class="group bg-white border border-slate-200 rounded-xl shadow-sm open:bg-slate-50 transition-colors">
-            <summary class="flex justify-between items-center font-black text-lg cursor-pointer list-none p-5 text-slate-800">
-              <div class="flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="handshake" aria-hidden="true" class="lucide lucide-handshake text-blue-500"><path d="m11 17 2 2a1 1 0 1 0 3-3"></path><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"></path><path d="m21 3 1 11h-2"></path><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"></path><path d="M3 4h8"></path></svg> A. Negociación y Libre Mercado</div>
-              <span class="transition group-open:rotate-180 text-slate-400"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg></span>
+            <summary class="flex justify-between items-center font-black text-base cursor-pointer list-none p-5 text-slate-800">
+              <div class="flex items-center gap-3">
+                <i data-lucide="handshake" class="text-blue-500 w-5 h-5 shrink-0"></i>
+                A. Negociación y Libre Mercado
+              </div>
+              <span class="transition group-open:rotate-180 text-slate-400">
+                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+              </span>
             </summary>
             <div class="text-slate-700 text-sm md:text-base mt-2 border-t border-slate-200 p-5 pt-4 leading-relaxed">
               <p class="mb-4">¡Todo es negociable! Puedes intercambiar propiedades, prestar dinero o acordar inmunidades libremente.</p>
               <div class="bg-white border border-slate-200 p-4 rounded-lg shadow-sm text-sm">
-                <strong class="text-slate-800 text-base block mb-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="dumbbell" aria-hidden="true" class="lucide lucide-dumbbell text-orange-500 w-5 h-5 inline mr-1"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"></path><path d="m2.5 21.5 1.4-1.4"></path><path d="m20.1 3.9 1.4-1.4"></path><path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"></path><path d="m9.6 14.4 4.8-4.8"></path></svg> Regla del Entrenador:</strong> 
+                <strong class="text-slate-800 text-base block mb-2">
+                  <i data-lucide="dumbbell" class="text-orange-500 w-4 h-4 inline mr-1"></i>
+                  Regla del Entrenador:
+                </strong>
                 Si robas un Reto Saludable físico y no deseas hacerlo, puedes contratar a otro jugador. Págale una cantidad acordada para que él lo haga. Si cumple, él se queda el dinero y <strong>tú te llevas los Puntos de Salud (💚)</strong>.
               </div>
             </div>
           </details>
-
-          <!-- Accordion B -->
+ 
+          <!-- Acordeón B -->
           <details class="group bg-white border border-slate-200 rounded-xl shadow-sm open:bg-slate-50 transition-colors">
-            <summary class="flex justify-between items-center font-black text-lg cursor-pointer list-none p-5 text-slate-800">
-              <div class="flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="home" aria-hidden="true" class="lucide lucide-home text-green-500"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg> B. El Barrio Completo (Renta Doble)</div>
-              <span class="transition group-open:rotate-180 text-slate-400"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg></span>
+            <summary class="flex justify-between items-center font-black text-base cursor-pointer list-none p-5 text-slate-800">
+              <div class="flex items-center gap-3">
+                <i data-lucide="home" class="text-green-500 w-5 h-5 shrink-0"></i>
+                B. El Barrio Completo (Renta Doble)
+              </div>
+              <span class="transition group-open:rotate-180 text-slate-400">
+                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+              </span>
             </summary>
             <div class="text-slate-700 text-sm md:text-base mt-2 border-t border-slate-200 p-5 pt-4">
               Si controlas todas las tarjetas de un mismo color, posees un monopolio. Incluso si no has construido ningún Hábito, la Renta Base impresa <strong>se cobrará al doble</strong> a cualquier jugador que aterrice ahí.
             </div>
           </details>
-          
-          <!-- Accordion C -->
+ 
+          <!-- Acordeón C -->
           <details class="group bg-white border border-slate-200 rounded-xl shadow-sm open:bg-slate-50 transition-colors">
-            <summary class="flex justify-between items-center font-black text-lg cursor-pointer list-none p-5 text-slate-800">
-              <div class="flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="coins" aria-hidden="true" class="lucide lucide-coins text-yellow-500"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"></path><path d="M15 6h1v4"></path><path d="m6.134 14.768.866-.5 2 3.464"></path><circle cx="16" cy="8" r="6"></circle></svg> C. Salario al pasar por INICIO</div>
-              <span class="transition group-open:rotate-180 text-slate-400"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg></span>
+            <summary class="flex justify-between items-center font-black text-base cursor-pointer list-none p-5 text-slate-800">
+              <div class="flex items-center gap-3">
+                <i data-lucide="coins" class="text-yellow-500 w-5 h-5 shrink-0"></i>
+                C. Salario al pasar por INICIO
+              </div>
+              <span class="transition group-open:rotate-180 text-slate-400">
+                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+              </span>
             </summary>
             <div class="text-slate-700 text-sm md:text-base mt-2 border-t border-slate-200 p-5 pt-4">
               Cada vez que tu ficha pase o aterrice sobre la casilla de INICIO, el Banco te recompensará inmediatamente con <strong>+5 💚</strong> y tu sueldo en efectivo (El monto depende del Modo de Juego, ver Sección 5).
             </div>
           </details>
-
-          <!-- Accordion D -->
+ 
+          <!-- Acordeón D -->
           <details class="group bg-white border border-slate-200 rounded-xl shadow-sm open:bg-slate-50 transition-colors">
-            <summary class="flex justify-between items-center font-black text-lg cursor-pointer list-none p-5 text-slate-800">
-              <div class="flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="cross" aria-hidden="true" class="lucide lucide-cross text-red-500"><path d="M4 9a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h4a1 1 0 0 1 1 1v4a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-4a1 1 0 0 1 1-1h4a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-4a1 1 0 0 1-1-1V4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4a1 1 0 0 1-1 1z"></path></svg> D. Reglas del Hospital</div>
-              <span class="transition group-open:rotate-180 text-slate-400"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg></span>
+            <summary class="flex justify-between items-center font-black text-base cursor-pointer list-none p-5 text-slate-800">
+              <div class="flex items-center gap-3">
+                <i data-lucide="cross" class="text-red-500 w-5 h-5 shrink-0"></i>
+                D. Reglas del Hospital
+              </div>
+              <span class="transition group-open:rotate-180 text-slate-400">
+                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+              </span>
             </summary>
             <div class="text-slate-700 text-sm md:text-base mt-2 border-t border-slate-200 p-5 pt-4 space-y-4">
               <p><strong>De Visita:</strong> Si aterrizas mediante el movimiento normal de dados, estás "De Visitas". Tu turno termina sin penalidad.</p>
-              
               <div class="bg-red-50 p-4 rounded-lg border border-red-100 text-red-900 text-sm">
                 <strong class="text-red-700 block mb-1">¡Te Enfermaste!</strong>
                 Si caes en la esquina opuesta, ve directo al HOSPITAL (sin cobrar salario si pasas por Inicio).
               </div>
-
               <p><strong>¿Cómo salir?</strong> Al inicio de tu turno debes elegir una opción para recibir el alta:</p>
               <ol class="list-decimal list-inside ml-2 space-y-1 text-sm">
                 <li>Pagar <strong>$50 💵</strong> al Banco y luego lanzar para moverte.</li>
@@ -197,19 +331,19 @@
               </ol>
             </div>
           </details>
-
+ 
         </div>
       </section>
-
+ 
       <!-- BANCARROTA Y ESTRÉS -->
       <section id="bancarrota" class="mb-12 scroll-mt-20">
-        <h2 class="text-2xl font-black text-red-600 mb-6 flex items-center gap-3 border-b-2 border-red-200 pb-2">
-          <span class="bg-red-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">4</span>
+        <h2 class="text-3xl font-black text-red-600 mb-6 flex items-center gap-3 border-b-2 border-red-200 pb-3 tracking-tight">
+          <span class="section-badge bg-red-500">4</span>
           Bancarrota y Estrés Financiero
         </h2>
         <div class="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm">
           <p class="text-slate-700 mb-4 font-bold">¿Qué ocurre si debes pagar una deuda y no tienes efectivo? Debes conseguir fondos en este orden:</p>
-          
+ 
           <div class="space-y-3 mb-6">
             <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm">
               <strong class="text-slate-800 text-base">1. Liquidar Hábitos:</strong> Véndelos al Banco por la <strong>mitad</strong> de su precio de compra original.
@@ -221,11 +355,10 @@
               <strong class="text-red-800 text-base">3. Deuda Exponencial (Pago con Salud):</strong> Si ya liquidaste todo, entrega el efectivo que lograste reunir (quedando en $0). La deuda restante se "perdona" económicamente, pero tu cuerpo absorbe la angustia perdiendo Corazones (💔).
             </div>
           </div>
-
+ 
           <div class="bg-white border-2 border-red-200 p-6 rounded-2xl text-center shadow-lg relative overflow-hidden">
             <h4 class="font-black text-red-700 uppercase tracking-widest mb-4 text-xl">⚠️ El Castigo Exponencial</h4>
             <p class="text-slate-600 text-sm mb-4">El daño por estrés se acumula en tu cuerpo durante toda la partida:</p>
-            
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div class="bg-red-50 py-3 rounded-xl border border-red-200 shadow-sm">
                 <div class="text-xs uppercase font-bold text-red-400 mb-1">1ra Vez</div>
@@ -244,30 +377,33 @@
                 <div class="text-2xl font-black text-white">-40 💔</div>
               </div>
             </div>
-            
             <p class="text-red-800 text-sm mt-4 font-bold">¡Si tus Corazones llegan a cero, sufres un colapso y quedas eliminado!</p>
           </div>
         </div>
       </section>
-
-      <!-- MODOS BÁSICOS -->
+ 
+      <!-- MODOS ESTÁNDAR -->
       <section id="modos" class="mb-16 scroll-mt-20">
-        <h2 class="text-2xl font-black text-slate-800 mb-6 flex items-center gap-3 border-b-2 border-slate-200 pb-2">
-          <span class="bg-blue-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">5</span>
+        <h2 class="text-3xl font-black text-slate-800 mb-6 flex items-center gap-3 border-b-2 border-slate-200 pb-3 tracking-tight">
+          <span class="section-badge bg-blue-500">5</span>
           Modos de Juego Estándar
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition">
-            <h3 class="font-black text-indigo-700 text-xl mb-1 flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield" aria-hidden="true" class="lucide lucide-shield"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg> MODO A: Supervivencia</h3>
+            <h3 class="font-black text-indigo-700 text-xl mb-1 flex items-center gap-2">
+              <i data-lucide="shield" class="w-5 h-5"></i> MODO A: Supervivencia
+            </h3>
             <p class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-4">El Juego Clásico</p>
             <p class="text-sm text-slate-600 mb-4">Diseñado para partidas largas y de alta estrategia. Juega hasta que el desgaste físico elimine a todos menos a uno.</p>
             <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 text-sm text-slate-700">
               <strong class="block mb-1">Economía Estable:</strong> En INICIO, siempre cobrarás un salario fijo de <strong>$200 💵</strong>.
             </div>
           </div>
-          
+ 
           <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition">
-            <h3 class="font-black text-rose-600 text-xl mb-1 flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="timer" aria-hidden="true" class="lucide lucide-timer"><line x1="10" x2="14" y1="2" y2="2"></line><line x1="12" x2="15" y1="14" y2="11"></line><circle cx="12" cy="14" r="8"></circle></svg> MODO B: Contrarreloj</h3>
+            <h3 class="font-black text-rose-600 text-xl mb-1 flex items-center gap-2">
+              <i data-lucide="timer" class="w-5 h-5"></i> MODO B: Contrarreloj
+            </h3>
             <p class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-4">Partidas Rápidas</p>
             <p class="text-sm text-slate-600 mb-4">Para partidas de 45 a 60 min. El tiempo agota los cuerpos y la economía se contrae, forzando decisiones arriesgadas.</p>
             <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 text-sm text-slate-700 space-y-2">
@@ -277,346 +413,343 @@
           </div>
         </div>
       </section>
-
+ 
       <!-- DIVISOR MODOS AVANZADOS -->
       <div class="text-center my-20 relative">
         <hr class="absolute top-1/2 w-full border-t-2 border-slate-200 z-0">
         <div class="relative z-10 bg-slate-50 px-4 inline-block">
           <span class="bg-gradient-to-r from-yellow-400 to-amber-500 text-white font-black text-xl md:text-2xl px-10 py-4 rounded-full uppercase tracking-widest shadow-lg inline-flex items-center gap-3">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" aria-hidden="true" class="lucide lucide-sparkles"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg> Modos Avanzados <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" aria-hidden="true" class="lucide lucide-sparkles"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+            Modos Avanzados
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
           </span>
-          <p class="text-slate-500 mt-4 font-bold uppercase tracking-wide text-xs">Combinables con el Modo A o B - No requieren componentes extra</p>
+          <p class="text-slate-500 mt-4 font-bold uppercase tracking-wide text-xs">Combinables con el Modo A o B · No requieren componentes extra</p>
         </div>
       </div>
-
+ 
       <!-- PERSONAJES -->
       <section id="personajes" class="mb-16 scroll-mt-20">
-        <h2 class="text-2xl font-black text-slate-800 mb-4 flex items-center gap-3">
-          <div class="bg-yellow-400 text-yellow-900 w-10 h-10 rounded-xl flex items-center justify-center shadow-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="users" aria-hidden="true" class="lucide lucide-users"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg></div>
+        <h2 class="text-3xl font-black text-slate-800 mb-4 flex items-center gap-3 tracking-tight">
+          <div class="bg-yellow-400 text-yellow-900 w-10 h-10 rounded-xl flex items-center justify-center shadow-sm shrink-0">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
           MODO C: Habilidades de Rol
         </h2>
-        <p class="text-slate-600 mb-8 text-lg">Al elegir una ficha al inicio de la partida, asumes su rol. Cada personaje altera tu Vida y Dinero iniciales, otorgándote una <strong>Habilidad</strong> y una <strong>Debilidad</strong> únicas.</p>
-        
-        <div class="grid grid-cols-1 gap-6">
-          <!-- Cerebro -->
+        <p class="text-slate-600 mb-8 text-base leading-relaxed">Al elegir una ficha al inicio de la partida, asumes su rol. Cada personaje altera tu Vida y Dinero iniciales, otorgándote una <strong>Habilidad</strong> y una <strong>Debilidad</strong> únicas.</p>
+ 
+        <div class="grid grid-cols-1 gap-5">
+ 
+          <!-- Personaje: Cerebro -->
           <div class="bg-white border-2 border-slate-100 p-6 rounded-3xl flex flex-col md:flex-row gap-6 shadow-sm hover:border-blue-300 transition">
             <div class="md:w-1/3 border-b md:border-b-0 md:border-r border-slate-100 pb-4 md:pb-0 md:pr-6 flex flex-col justify-center items-center md:items-start text-center md:text-left">
-              <h3 class="font-black text-2xl text-slate-800 mb-1">1. EL CEREBRO</h3>
-              <div class="text-sm font-black text-slate-700 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">Inicio: $1.000 💵 | 80💚</div>
+              <h3 class="font-black text-2xl text-slate-800 mb-2">1. EL CEREBRO</h3>
+              <div class="text-sm font-black text-slate-700 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">Inicio: $1.000 💵 | 80 💚</div>
             </div>
             <div class="md:w-2/3 space-y-3 flex flex-col justify-center text-sm">
-              <p><strong class="text-green-700 font-bold block mb-1">Habilidad: Ingresos Pasivos</strong> Cada vez que otro jugador roba una carta de Nutriconsejo, recibes <strong>$50 💵</strong> del Banco por derechos de autor intelectual.</p>
-              <p><strong class="text-red-700 font-bold block mb-1">Debilidad: Mente Agotada</strong> Si caes en Falta de Sueño, Estrés Crónico o robas Carta de Alerta, el daño (💔) se <strong>duplica</strong> de inmediato.</p>
+              <p><strong class="text-green-700 block mb-1">Habilidad: Ingresos Pasivos</strong> Cada vez que otro jugador roba una carta de Nutriconsejo, recibes <strong>$50 💵</strong> del Banco por derechos de autor intelectual.</p>
+              <p><strong class="text-red-700 block mb-1">Debilidad: Mente Agotada</strong> Si caes en Falta de Sueño, Estrés Crónico o robas Carta de Alerta, el daño (💔) se <strong>duplica</strong> de inmediato.</p>
             </div>
           </div>
-
-          <!-- Zapato -->
+ 
+          <!-- Personaje: Zapato -->
           <div class="bg-white border-2 border-slate-100 p-6 rounded-3xl flex flex-col md:flex-row gap-6 shadow-sm hover:border-blue-300 transition">
             <div class="md:w-1/3 border-b md:border-b-0 md:border-r border-slate-100 pb-4 md:pb-0 md:pr-6 flex flex-col justify-center items-center md:items-start text-center md:text-left">
-              <h3 class="font-black text-2xl text-slate-800 mb-1">2. EL ZAPATO</h3>
-              <div class="text-sm font-black text-slate-700 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">Inicio: $500 💵 | 50💚</div>
+              <h3 class="font-black text-2xl text-slate-800 mb-2">2. EL ZAPATO</h3>
+              <div class="text-sm font-black text-slate-700 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">Inicio: $500 💵 | 50 💚</div>
             </div>
             <div class="md:w-2/3 space-y-3 flex flex-col justify-center text-sm">
-              <p><strong class="text-green-700 font-bold block mb-1">Habilidad: Físico Superior</strong> Las Acciones Positivas te dan <strong>+10 💚</strong> y bono de <strong>$10 💵</strong>. Si te pagan por hacer el Reto de alguien más, el Banco te da la <strong>mitad</strong> de ese pago como bono extra.</p>
-              <p><strong class="text-red-700 font-bold block mb-1">Debilidad: Desgaste Calórico</strong> En INICIO siempre cobras el mínimo vital de <strong>$50 💵</strong> desde la primera vuelta, sin importar el modo de juego.</p>
+              <p><strong class="text-green-700 block mb-1">Habilidad: Físico Superior</strong> Las Acciones Positivas te dan <strong>+10 💚</strong> y bono de <strong>$10 💵</strong>. Si te pagan por hacer el Reto de alguien más, el Banco te da la <strong>mitad</strong> de ese pago como bono extra.</p>
+              <p><strong class="text-red-700 block mb-1">Debilidad: Desgaste Calórico</strong> En INICIO siempre cobras el mínimo vital de <strong>$50 💵</strong> desde la primera vuelta, sin importar el modo de juego.</p>
             </div>
           </div>
-
-          <!-- Manzana -->
+ 
+          <!-- Personaje: Manzana -->
           <div class="bg-white border-2 border-slate-100 p-6 rounded-3xl flex flex-col md:flex-row gap-6 shadow-sm hover:border-blue-300 transition">
             <div class="md:w-1/3 border-b md:border-b-0 md:border-r border-slate-100 pb-4 md:pb-0 md:pr-6 flex flex-col justify-center items-center md:items-start text-center md:text-left">
-              <h3 class="font-black text-2xl text-slate-800 mb-1">3. LA MANZANA</h3>
-              <div class="text-sm font-black text-slate-700 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">Inicio: $800 💵 | 100💚</div>
+              <h3 class="font-black text-2xl text-slate-800 mb-2">3. LA MANZANA</h3>
+              <div class="text-sm font-black text-slate-700 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">Inicio: $800 💵 | 100 💚</div>
             </div>
             <div class="md:w-2/3 space-y-3 flex flex-col justify-center text-sm">
-              <p><strong class="text-green-700 font-bold block mb-1">Habilidad: Canjes Específicos</strong> <strong>NUNCA pagas renta</strong> si caes en las propiedades del BARRIO ROJO (Gimnasios) ni AZUL (Spas), incluso con Hábitos construidos.</p>
-              <p><strong class="text-red-700 font-bold block mb-1">Debilidad: Cancelación Social</strong> Si caes en Comida Chatarra, Bebidas Azucaradas o robas Alerta de Salud, pierdes <strong>-5 💔</strong> extra y pagas <strong>$50 💵</strong> por daños de Relaciones Públicas.</p>
+              <p><strong class="text-green-700 block mb-1">Habilidad: Canjes Específicos</strong> <strong>NUNCA pagas renta</strong> si caes en las propiedades del BARRIO ROJO (Gimnasios) ni AZUL (Spas), incluso con Hábitos construidos.</p>
+              <p><strong class="text-red-700 block mb-1">Debilidad: Cancelación Social</strong> Si caes en Comida Chatarra, Bebidas Azucaradas o robas Alerta de Salud, pierdes <strong>-5 💔</strong> extra y pagas <strong>$50 💵</strong> por daños de Relaciones Públicas.</p>
             </div>
           </div>
-
-          <!-- Botella -->
+ 
+          <!-- Personaje: Botella -->
           <div class="bg-white border-2 border-slate-100 p-6 rounded-3xl flex flex-col md:flex-row gap-6 shadow-sm hover:border-blue-300 transition">
             <div class="md:w-1/3 border-b md:border-b-0 md:border-r border-slate-100 pb-4 md:pb-0 md:pr-6 flex flex-col justify-center items-center md:items-start text-center md:text-left">
-              <h3 class="font-black text-2xl text-slate-800 mb-1">4. LA BOTELLA</h3>
-              <div class="text-sm font-black text-slate-700 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">Inicio: $800 💵 | 100💚</div>
+              <h3 class="font-black text-2xl text-slate-800 mb-2">4. LA BOTELLA</h3>
+              <div class="text-sm font-black text-slate-700 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">Inicio: $800 💵 | 100 💚</div>
             </div>
             <div class="md:w-2/3 space-y-3 flex flex-col justify-center text-sm">
-              <p><strong class="text-green-700 font-bold block mb-1">Habilidad: Fuente de Vida</strong> <strong>IGNORAS la regla del Costo Duplicado</strong>. Siempre compras salud a la tarifa plana de <strong>$50 💵</strong> por cada <strong>+5 💚</strong> en el mismo turno.</p>
-              <p><strong class="text-red-700 font-bold block mb-1">Debilidad: Susto Diurético</strong> En Deshidratación o Bebidas Azucaradas pierdes <strong>-30 💔</strong> de golpe. Además, sufres <strong>-10 💔</strong> automáticos al pasar o caer en INICIO.</p>
+              <p><strong class="text-green-700 block mb-1">Habilidad: Fuente de Vida</strong> <strong>IGNORAS la regla del Costo Duplicado</strong>. Siempre compras salud a la tarifa plana de <strong>$50 💵</strong> por cada <strong>+5 💚</strong> en el mismo turno.</p>
+              <p><strong class="text-red-700 block mb-1">Debilidad: Susto Diurético</strong> En Deshidratación o Bebidas Azucaradas pierdes <strong>-30 💔</strong> de golpe. Además, sufres <strong>-10 💔</strong> automáticos al pasar o caer en INICIO.</p>
             </div>
           </div>
-
-          <!-- Conejo -->
+ 
+          <!-- Personaje: Conejo -->
           <div class="bg-white border-2 border-slate-100 p-6 rounded-3xl flex flex-col md:flex-row gap-6 shadow-sm hover:border-blue-300 transition">
             <div class="md:w-1/3 border-b md:border-b-0 md:border-r border-slate-100 pb-4 md:pb-0 md:pr-6 flex flex-col justify-center items-center md:items-start text-center md:text-left">
-              <h3 class="font-black text-2xl text-slate-800 mb-1">5. EL CONEJO</h3>
-              <div class="text-sm font-black text-slate-700 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">Inicio: $700 💵 | 110💚</div>
+              <h3 class="font-black text-2xl text-slate-800 mb-2">5. EL CONEJO</h3>
+              <div class="text-sm font-black text-slate-700 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">Inicio: $700 💵 | 110 💚</div>
             </div>
             <div class="md:w-2/3 space-y-3 flex flex-col justify-center text-sm">
-              <p><strong class="text-green-700 font-bold block mb-1">Habilidad: Salto Triple</strong> En lugar de lanzar 2 dados, el Conejo lanza <strong>3 DADOS</strong> y elige libremente los 2 que más le convengan para moverse.</p>
-              <p><strong class="text-red-700 font-bold block mb-1">Debilidad: Quemadura Rápida</strong> <strong>TIENE PROHIBIDO</strong> comprar salud en el Banco con dinero o curarse en casillas de Acción Positiva. Su salud proviene exclusivamente de las cartas.</p>
+              <p><strong class="text-green-700 block mb-1">Habilidad: Salto Triple</strong> En lugar de lanzar 2 dados, el Conejo lanza <strong>3 DADOS</strong> y elige libremente los 2 que más le convengan para moverse.</p>
+              <p><strong class="text-red-700 block mb-1">Debilidad: Quemadura Rápida</strong> <strong>TIENE PROHIBIDO</strong> comprar salud en el Banco con dinero o curarse en casillas de Acción Positiva. Su salud proviene exclusivamente de las cartas.</p>
             </div>
           </div>
+ 
         </div>
       </section>
-
+ 
       <!-- TEMPORADAS -->
       <section id="temporadas" class="mb-20 scroll-mt-20">
-        <h2 class="text-2xl font-black text-slate-800 mb-6 flex items-center gap-3">
-          <div class="bg-yellow-400 text-yellow-900 w-10 h-10 rounded-xl flex items-center justify-center shadow-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="cloud-lightning" aria-hidden="true" class="lucide lucide-cloud-lightning"><path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"></path><path d="m13 12-3 5h4l-3 5"></path></svg></div>
+        <h2 class="text-3xl font-black text-slate-800 mb-6 flex items-center gap-3 tracking-tight">
+          <div class="bg-yellow-400 text-yellow-900 w-10 h-10 rounded-xl flex items-center justify-center shadow-sm shrink-0">
+            <i data-lucide="cloud-lightning" class="w-5 h-5"></i>
+          </div>
           MODO D: Temporadas Globales
         </h2>
         <div class="bg-slate-800 text-slate-100 p-5 rounded-2xl mb-6 shadow-md flex items-start gap-4">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="info" aria-hidden="true" class="lucide lucide-info text-yellow-400 mt-1 shrink-0"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+          <i data-lucide="info" class="text-yellow-400 mt-1 shrink-0 w-5 h-5"></i>
           <div>
             <h4 class="font-bold text-lg mb-1">Mecánica de Activación</h4>
             <p class="text-sm text-slate-300">Cada vez que <strong>el jugador que inició la partida</strong> cruce o aterrice en INICIO, lanza <strong>1 dado</strong> para desatar un evento global. El resultado alterará las reglas para TODOS hasta la siguiente vuelta.</p>
           </div>
         </div>
-
+ 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-          <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm hover:shadow-md">
+          <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm hover:shadow-md transition">
             <h5 class="font-black text-slate-800 mb-2 text-lg"><span class="text-2xl mr-2">🎲1</span> Crisis Económica</h5>
             <p class="text-slate-600"><strong>Nadie cobra salario</strong> en INICIO. El jugador que activó la temporada lanza 2 dados: TODOS pagan al Banco ese resultado x <strong>$10</strong> de impuestos.</p>
           </div>
-          <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm hover:shadow-md">
+          <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm hover:shadow-md transition">
             <h5 class="font-black text-slate-800 mb-2 text-lg"><span class="text-2xl mr-2">🎲2</span> Pandemia Global</h5>
             <p class="text-slate-600">Cada jugador lanza 2 dados y pierde esa cantidad en Salud (<strong>-💔</strong>). Nadie puede comprar propiedades nuevas ni construir Hábitos.</p>
           </div>
-          <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm hover:shadow-md">
+          <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm hover:shadow-md transition">
             <h5 class="font-black text-slate-800 mb-2 text-lg"><span class="text-2xl mr-2">🎲3</span> Boom Financiero</h5>
             <p class="text-slate-600">Cada jugador lanza 2 dados y recibe esa cantidad x <strong>$20 💵</strong>. Todas las rentas de propiedades con hasta 1 hábito se cobran al <strong>DOBLE</strong>.</p>
           </div>
-          <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm hover:shadow-md">
+          <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm hover:shadow-md transition">
             <h5 class="font-black text-slate-800 mb-2 text-lg"><span class="text-2xl mr-2">🎲4</span> Ola de Calor Extrema</h5>
             <p class="text-slate-600">Todos pierden <strong>-10 💔</strong> al comienzo de sus turnos. Te salvas solo si tu ficha está sobre Hidratación, Parada Libre o tu Propiedad.</p>
           </div>
-          <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm hover:shadow-md">
+          <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm hover:shadow-md transition">
             <h5 class="font-black text-slate-800 mb-2 text-lg"><span class="text-2xl mr-2">🎲5</span> Temporada de Festividades</h5>
             <p class="text-slate-600">Los excesos pasan el doble de factura. El daño sufrido (💔) en casillas de Acciones Negativas o Cartas de Alerta se <strong>multiplica por 2</strong>.</p>
           </div>
-          <div class="bg-green-50 border border-green-200 p-5 rounded-2xl shadow-sm hover:shadow-md">
+          <div class="bg-green-50 border border-green-200 p-5 rounded-2xl shadow-sm hover:shadow-md transition">
             <h5 class="font-black text-green-900 mb-2 text-lg"><span class="text-2xl mr-2">🎲6</span> Milagro Médico</h5>
             <p class="text-green-800">Cada jugador lanza 1 dado y recupera el resultado x 5 en Salud (<strong>+💚</strong>) cada turno. Consultas médicas y Hospital son 100% <strong>GRATUITOS</strong>.</p>
           </div>
         </div>
       </section>
-
+ 
       <!-- FAQ -->
       <section id="faq" class="mb-20 scroll-mt-20">
         <div class="text-center mb-8">
           <span class="bg-blue-100 text-blue-700 font-bold px-3 py-1 rounded-full text-xs uppercase tracking-widest mb-3 inline-block">Soporte al Jugador</span>
-          <h2 class="text-2xl font-black text-slate-800">Preguntas Frecuentes (FAQ)</h2>
+          <h2 class="text-3xl font-black text-slate-800 tracking-tight">Preguntas Frecuentes</h2>
           <p class="text-slate-600 text-sm mt-2">Dudas sobre mecánicas y situaciones poco comunes de la partida.</p>
         </div>
-
+ 
         <div class="space-y-3 max-w-3xl mx-auto">
-          
+ 
           <details class="group bg-white border border-slate-200 rounded-xl shadow-sm open:bg-slate-50 transition-colors">
             <summary class="flex justify-between items-center font-bold text-sm cursor-pointer list-none p-4 text-slate-800">
               <span>¿Por qué la salud cuesta el doble si compro varias veces en el mismo turno?</span>
-              <span class="transition group-open:rotate-180 text-blue-500"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down w-5 h-5"><path d="m6 9 6 6 6-6"></path></svg></span>
+              <span class="transition group-open:rotate-180 text-blue-500 shrink-0 ml-3"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
             </summary>
             <div class="text-slate-700 text-sm mt-1 border-t border-slate-200 p-4 leading-relaxed">
               Representa la <strong>inflación médica</strong>. Si intentas "comprar" toda tu salud en un solo turno, el sistema de salud cobra precios de emergencia. El costo se reinicia a $50 en tu próximo turno, fomentando la prevención constante.
             </div>
           </details>
-
+ 
           <details class="group bg-white border border-slate-200 rounded-xl shadow-sm open:bg-slate-50 transition-colors">
             <summary class="flex justify-between items-center font-bold text-sm cursor-pointer list-none p-4 text-slate-800">
               <span>Sobre la Deuda Exponencial, ¿qué pasa si le debo $200 a un jugador y solo tengo $50?</span>
-              <span class="transition group-open:rotate-180 text-blue-500"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down w-5 h-5"><path d="m6 9 6 6 6-6"></path></svg></span>
+              <span class="transition group-open:rotate-180 text-blue-500 shrink-0 ml-3"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
             </summary>
             <div class="text-slate-700 text-sm mt-1 border-t border-slate-200 p-4 leading-relaxed">
-              Primero debes vender tus Hábitos e hipotecar tus propiedades. Si después de hacer todo esto solo lograste reunir <strong>$50</strong>, se los entregas al jugador dejándote en la miseria ($0). <strong>Los $150 restantes se "perdonan" económicamente</strong>, pero tú sufres el daño por el estrés financiero (Castigo Exponencial).
+              Primero debes vender tus Hábitos e hipotecar tus propiedades. Si después solo lograste reunir <strong>$50</strong>, se los entregas al jugador (quedándote en $0). <strong>Los $150 restantes se "perdonan" económicamente</strong>, pero sufres el daño del Castigo Exponencial.
             </div>
           </details>
-
+ 
           <details class="group bg-white border border-slate-200 rounded-xl shadow-sm open:bg-slate-50 transition-colors">
             <summary class="flex justify-between items-center font-bold text-sm cursor-pointer list-none p-4 text-slate-800">
-              <span>Si saco Dados Dobles para salir del Hospital, ¿Juego un turno extra?</span>
-              <span class="transition group-open:rotate-180 text-blue-500"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down w-5 h-5"><path d="m6 9 6 6 6-6"></path></svg></span>
+              <span>Si saco Dados Dobles para salir del Hospital, ¿juego un turno extra?</span>
+              <span class="transition group-open:rotate-180 text-blue-500 shrink-0 ml-3"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
             </summary>
             <div class="text-slate-700 text-sm mt-1 border-t border-slate-200 p-4 leading-relaxed">
-              <strong>NO.</strong> Si estás internado y usas tu lanzamiento de dados para intentar "escapar" sacando dobles, y lo logras, recibes el alta y mueves tu ficha gratuitamente. Sin embargo, este lanzamiento consume tu "Regla de Dobles", por lo que tu turno termina ahí.
+              <strong>NO.</strong> Si estás internado y usas los dados para intentar escapar sacando dobles, y lo logras, recibes el alta y mueves tu ficha gratuitamente. Sin embargo, este lanzamiento consume tu "Regla de Dobles" y tu turno termina ahí.
             </div>
           </details>
-
+ 
           <details class="group bg-white border border-slate-200 rounded-xl shadow-sm open:bg-slate-50 transition-colors">
             <summary class="flex justify-between items-center font-bold text-sm cursor-pointer list-none p-4 text-slate-800">
               <span>¿Qué pasa si El Conejo cruza la casilla de INICIO? ¿Gana los +5💚?</span>
-              <span class="transition group-open:rotate-180 text-blue-500"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down w-5 h-5"><path d="m6 9 6 6 6-6"></path></svg></span>
+              <span class="transition group-open:rotate-180 text-blue-500 shrink-0 ml-3"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
             </summary>
             <div class="text-slate-700 text-sm mt-1 border-t border-slate-200 p-4 leading-relaxed">
-              <strong>SÍ.</strong> El Conejo no puede curarse en casillas de "Acciones Positivas", pero la casilla INICIO es una casilla de Bonificación de Ciclo. Por tanto, El Conejo sí cobra su salario y sus +5💚.
+              <strong>SÍ.</strong> El Conejo no puede curarse en casillas de "Acciones Positivas", pero INICIO es una casilla de Bonificación de Ciclo. Por tanto, sí cobra su salario y sus +5💚.
             </div>
           </details>
-
+ 
           <details class="group bg-white border border-slate-200 rounded-xl shadow-sm open:bg-slate-50 transition-colors">
             <summary class="flex justify-between items-center font-bold text-sm cursor-pointer list-none p-4 text-slate-800">
               <span>¿Puedo guardar las cartas de Nutriconsejo para usarlas después?</span>
-              <span class="transition group-open:rotate-180 text-blue-500"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down w-5 h-5"><path d="m6 9 6 6 6-6"></path></svg></span>
+              <span class="transition group-open:rotate-180 text-blue-500 shrink-0 ml-3"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
             </summary>
             <div class="text-slate-700 text-sm mt-1 border-t border-slate-200 p-4 leading-relaxed">
-              Por regla general, <strong>NO</strong>. Las cartas se aplican de inmediato y se descartan al fondo. <strong>La única excepción</strong> son las cartas que dicen textualmente: <em>"Conserva esta carta. Puedes usarla para salir gratis del Hospital en el futuro."</em> Esas puedes mantenerlas boca arriba en tu área de juego.
+              Por regla general, <strong>NO</strong>. Las cartas se aplican de inmediato y se descartan al fondo. <strong>La única excepción</strong> son las cartas que dicen textualmente: <em>"Conserva esta carta. Puedes usarla para salir gratis del Hospital en el futuro."</em>
             </div>
           </details>
-
+ 
           <details class="group bg-white border border-slate-200 rounded-xl shadow-sm open:bg-slate-50 transition-colors">
             <summary class="flex justify-between items-center font-bold text-sm cursor-pointer list-none p-4 text-slate-800">
               <span>¿Qué pasa si caigo en una propiedad que está Hipotecada?</span>
-              <span class="transition group-open:rotate-180 text-blue-500"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down w-5 h-5"><path d="m6 9 6 6 6-6"></path></svg></span>
+              <span class="transition group-open:rotate-180 text-blue-500 shrink-0 ml-3"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
             </summary>
             <div class="text-slate-700 text-sm mt-1 border-t border-slate-200 p-4 leading-relaxed">
-              <strong>¡No pagas nada!</strong> Cuando una propiedad está volteada boca abajo (hipotecada), el dueño pierde temporalmente el derecho de cobrar rentas. Tú descansas ahí gratuitamente y tu turno termina.
+              <strong>¡No pagas nada!</strong> Cuando una propiedad está volteada boca abajo (hipotecada), el dueño pierde temporalmente el derecho de cobrar rentas. Tú descansas ahí gratuitamente.
             </div>
           </details>
-
+ 
           <details class="group bg-white border border-slate-200 rounded-xl shadow-sm open:bg-slate-50 transition-colors">
             <summary class="flex justify-between items-center font-bold text-sm cursor-pointer list-none p-4 text-slate-800">
               <span>¿Puedo venderle mi propiedad a otro jugador?</span>
-              <span class="transition group-open:rotate-180 text-blue-500"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down w-5 h-5"><path d="m6 9 6 6 6-6"></path></svg></span>
+              <span class="transition group-open:rotate-180 text-blue-500 shrink-0 ml-3"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
             </summary>
             <div class="text-slate-700 text-sm mt-1 border-t border-slate-200 p-4 leading-relaxed">
-              <strong>Sí, a cualquier precio que ambos acuerden.</strong> Sin embargo, existe una regla estricta: NO puedes vender ni intercambiar una propiedad si existe un solo "Hábito" construido en ese color. Antes de hacer cualquier trato, el dueño debe vender obligatoriamente todos los Hábitos de ese Barrio al Banco. Solo los terrenos vacíos se pueden negociar.
+              <strong>Sí, a cualquier precio acordado.</strong> Sin embargo, NO puedes vender ni intercambiar una propiedad si existe algún "Hábito" construido en ese color. Primero debes vender todos los Hábitos de ese Barrio al Banco. Solo los terrenos vacíos son negociables.
             </div>
           </details>
-
+ 
           <details class="group bg-white border border-slate-200 rounded-xl shadow-sm open:bg-slate-50 transition-colors">
             <summary class="flex justify-between items-center font-bold text-sm cursor-pointer list-none p-4 text-slate-800">
-              <span>¿Qué ocurre si la propiedad que nadie quiso comprar se subasta y dos jugadores la quieren?</span>
-              <span class="transition group-open:rotate-180 text-blue-500"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down w-5 h-5"><path d="m6 9 6 6 6-6"></path></svg></span>
+              <span>Si nadie quiso comprar una propiedad, ¿cómo funciona la subasta?</span>
+              <span class="transition group-open:rotate-180 text-blue-500 shrink-0 ml-3"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
             </summary>
             <div class="text-slate-700 text-sm mt-1 border-t border-slate-200 p-4 leading-relaxed">
-              <strong>La subasta siempre inicia en $10 💵.</strong> Los jugadores pujan hacia arriba y quien ofrezca más dinero en efectivo se la lleva. Si nadie puja, la propiedad se queda en el Banco.
+              <strong>La subasta inicia en $10 💵.</strong> Los jugadores pujan hacia arriba y quien ofrezca más se la lleva. Si nadie puja, la propiedad se queda en el Banco.
             </div>
           </details>
-
+ 
           <details class="group bg-white border border-slate-200 rounded-xl shadow-sm open:bg-slate-50 transition-colors">
             <summary class="flex justify-between items-center font-bold text-sm cursor-pointer list-none p-4 text-slate-800">
-              <span>Si estoy internado en el Hospital, ¿las Cartas de Temporada me siguen afectando?</span>
-              <span class="transition group-open:rotate-180 text-blue-500"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down w-5 h-5"><path d="m6 9 6 6 6-6"></path></svg></span>
+              <span>Si estoy en el Hospital, ¿las Cartas de Temporada me siguen afectando?</span>
+              <span class="transition group-open:rotate-180 text-blue-500 shrink-0 ml-3"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
             </summary>
             <div class="text-slate-700 text-sm mt-1 border-t border-slate-200 p-4 leading-relaxed">
-              <strong>SÍ.</strong> El Hospital no es un escudo mágico. Los climas extremos afectan a toda la ciudad por igual. Por ejemplo, si está activa la "Ola de Calor Extrema", perderás los -10💔 al inicio de tu turno aunque estés internado.
+              <strong>SÍ.</strong> El Hospital no es un escudo mágico. Los eventos globales afectan a toda la ciudad. Por ejemplo, en la "Ola de Calor Extrema" perderás los -10💔 al inicio de tu turno aunque estés internado.
             </div>
           </details>
-
+ 
           <details class="group bg-white border border-slate-200 rounded-xl shadow-sm open:bg-slate-50 transition-colors">
             <summary class="flex justify-between items-center font-bold text-sm cursor-pointer list-none p-4 text-slate-800">
-              <span>Si lanzo dobles y paso 2 veces seguidas por INICIO en mi turno, ¿Cobro doble?</span>
-              <span class="transition group-open:rotate-180 text-blue-500"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down w-5 h-5"><path d="m6 9 6 6 6-6"></path></svg></span>
+              <span>Si lanzo dobles y paso 2 veces por INICIO en mi turno, ¿cobro doble?</span>
+              <span class="transition group-open:rotate-180 text-blue-500 shrink-0 ml-3"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
             </summary>
             <div class="text-slate-700 text-sm mt-1 border-t border-slate-200 p-4 leading-relaxed">
-              <strong>SÍ.</strong> Cada vez que tu ficha física cruza o aterriza sobre el INICIO, reclamas la recompensa. Si gracias a los dados dobles lograste dar una vuelta extra en el mismo turno, es totalmente válido que cobres dos veces.
+              <strong>SÍ.</strong> Cada vez que tu ficha cruza o aterriza sobre INICIO, reclamas la recompensa. Si gracias a los dobles diste una vuelta extra en el mismo turno, es totalmente válido cobrar dos veces.
             </div>
           </details>
-
+ 
           <details class="group bg-white border border-slate-200 rounded-xl shadow-sm open:bg-slate-50 transition-colors">
             <summary class="flex justify-between items-center font-bold text-sm cursor-pointer list-none p-4 text-slate-800">
-              <span>Si estoy en las últimas de salud, ¿Puedo comprar vida al Banco justo antes de pagar una deuda mortal?</span>
-              <span class="transition group-open:rotate-180 text-blue-500"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down w-5 h-5"><path d="m6 9 6 6 6-6"></path></svg></span>
+              <span>Si estoy en las últimas de salud, ¿puedo comprar vida justo antes de pagar una deuda mortal?</span>
+              <span class="transition group-open:rotate-180 text-blue-500 shrink-0 ml-3"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
             </summary>
             <div class="text-slate-700 text-sm mt-1 border-t border-slate-200 p-4 leading-relaxed">
-              <strong>¡NO! No existen los salvavidas mágicos.</strong> La única fase permitida para comprar salud con dinero al Banco es el <strong>Paso 1 de TU propio turno</strong>. Si en el turno de otro jugador caes en bancarrota por culpa de una carta o una renta imprevista, y el castigo reduce tu salud a cero, estás instantáneamente eliminado y no puedes "comprar salud de emergencia" para salvarte.
+              <strong>¡NO!</strong> La única fase permitida para comprar salud con dinero es el <strong>Paso 1 de TU propio turno</strong>. Si en el turno de otro jugador el daño reduce tu salud a cero, estás eliminado sin posibilidad de compra de emergencia.
             </div>
           </details>
-
+ 
           <details class="group bg-white border border-slate-200 rounded-xl shadow-sm open:bg-slate-50 transition-colors">
             <summary class="flex justify-between items-center font-bold text-sm cursor-pointer list-none p-4 text-slate-800">
               <span>¿Qué pasa si el Banco se queda sin billetes o fichas de salud físicas?</span>
-              <span class="transition group-open:rotate-180 text-blue-500"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down w-5 h-5"><path d="m6 9 6 6 6-6"></path></svg></span>
+              <span class="transition group-open:rotate-180 text-blue-500 shrink-0 ml-3"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
             </summary>
             <div class="text-slate-700 text-sm mt-1 border-t border-slate-200 p-4 leading-relaxed">
-              <strong>El Banco de Fitlife nunca quiebra y sus fondos son infinitos.</strong> Si durante una partida excepcionalmente larga se agotan los billetes impresos o las fichas, el Banquero puede tomar un papel y un lápiz para llevar el registro de las transacciones (o usar monedas reales u otros objetos como sustitutos).
+              <strong>El Banco de Fitlife nunca quiebra.</strong> Si se agotan los billetes impresos o las fichas, el Banquero puede llevar el registro en papel o usar cualquier objeto como sustituto.
             </div>
           </details>
-
+ 
         </div>
       </section>
-      
+ 
       <!-- Footer -->
       <footer class="text-center text-slate-400 text-xs mt-12 pt-6 border-t border-slate-200 pb-12">
-        <p class="font-bold text-slate-500 uppercase tracking-widest">FITLIFE GAME ©</p>
-        <p>Reglamento Oficial Interactivo.</p><p>PAMELA MORETA</p>
+        <p class="font-black text-slate-500 uppercase tracking-widest">FITLIFE GAME ©</p>
+        <p class="mt-1">Reglamento Oficial Interactivo · PAMELA MORETA</p>
       </footer>
-
+ 
     </div>
   </main>
-
+ 
   <script>
+    // Inicializar iconos Lucide
     lucide.createIcons();
-
+ 
+    // --- Menú mobile ---
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const sidebar = document.getElementById('sidebar');
-    const overlay = document.getElementById('sidebar-overlay');
-    const navLinks = document.querySelectorAll('.nav-link');
-
+    const sidebar       = document.getElementById('sidebar');
+    const overlay       = document.getElementById('sidebar-overlay');
+    const navLinks      = document.querySelectorAll('.nav-link');
+ 
     function toggleMenu() {
       sidebar.classList.toggle('-translate-x-full');
       overlay.classList.toggle('hidden');
     }
-
+ 
     mobileMenuBtn.addEventListener('click', toggleMenu);
     overlay.addEventListener('click', toggleMenu);
-
+ 
+    // Cerrar sidebar al hacer click en un link (mobile)
     navLinks.forEach(link => {
       link.addEventListener('click', () => {
-        if(window.innerWidth < 768) { toggleMenu(); }
+        if (window.innerWidth < 768) toggleMenu();
       });
     });
-
+ 
+    // --- Resaltado de sección activa en nav ---
     const mainContent = document.getElementById('main-content');
-    const sections = document.querySelectorAll('section');
-
+    const sections    = document.querySelectorAll('section');
+ 
     mainContent.addEventListener('scroll', () => {
       let current = '';
       const scrollY = mainContent.scrollTop;
-      
+ 
       sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        if (scrollY >= (sectionTop - 150)) {
+        if (scrollY >= section.offsetTop - 150) {
           current = section.getAttribute('id');
         }
       });
-
+ 
       navLinks.forEach(link => {
-        link.classList.remove('active', 'bg-slate-800', 'text-white');
-        if (link.getAttribute('href').includes(current) && current !== '') {
+        link.classList.remove('active');
+        if (current && link.getAttribute('href') === `#${current}`) {
           link.classList.add('active');
         }
       });
     });
-
+ 
+    // --- Descargar el manual ---
     function downloadHTML() {
-      const cloneDoc = document.documentElement.cloneNode(true);
-      const htmlContent = "<!DOCTYPE html>\n" + cloneDoc.outerHTML;
-      const blob = new Blob([htmlContent], { type: "text/html" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "Fitlife_Manual_Digital_Equilibrado.html";
+      const cloneDoc   = document.documentElement.cloneNode(true);
+      const htmlContent = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html' });
+      const url  = URL.createObjectURL(blob);
+      const a    = document.createElement('a');
+      a.href     = url;
+      a.download = 'Fitlife_Manual_Digital.html';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }
   </script>
-
-<script>mendeleyWebImporter = {
-  downloadPdfs(e,t) { return this._call('downloadPdfs', [e,t]); },
-  open() { return this._call('open', []); },
-  setLoginToken(e) { return this._call('setLoginToken', [e]); },
-  _call(methodName, methodArgs) {
-    const id = Math.random();
-    window.postMessage({ id, token: '0.6125403218508445', methodName, methodArgs }, 'null');
-    return new Promise(resolve => {
-      const listener = window.addEventListener('message', event => {
-        const data = event.data;
-        if (typeof data !== 'object' || !('result' in data) || data.id !== id) return;
-        window.removeEventListener('message', listener);
-        resolve(data.result);
-      });
-    });
-  }
-};</script></body></html>
+ 
+</body>
+</html>
